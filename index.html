@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Life Helper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <h1>Daily  Helper</h1>
+          <p>Track tasks, notes, hydration, and your day in one helpful dashboard.</p>
+        </div>
+        <button id="themeToggle" class="secondary" type="button">Dark mode</button>
+      </div>
+      <div id="alertBanner" class="alert-banner hidden"></div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Add a task</h2>
+        <form id="taskForm" class="form-row">
+          <label>
+            Task title
+            <input id="taskTitle" type="text" placeholder="What do you want to complete?" required />
+          </label>
+          <label>
+            Due date
+            <input id="taskDate" type="date" />
+          </label>
+          <label>
+            Priority
+            <select id="taskPriority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+          <label>
+            Notes
+            <textarea id="taskNotes" rows="3" placeholder="Optional details or steps"></textarea>
+          </label>
+          <button type="submit" class="primary">Save task</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Quick note</h2>
+        <form id="noteForm" class="form-row">
+          <label>
+            Note
+            <textarea id="quickNote" rows="3" placeholder="Capture ideas, reminders, shopping items" required></textarea>
+          </label>
+          <button type="submit" class="primary">Add note</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Daily checkpoints</h2>
+        <div class="status-bar">
+          <div class="status-pill"><span>Completed</span><strong id="completedCount">0</strong></div>
+          <div class="status-pill"><span>Pending</span><strong id="pendingCount">0</strong></div>
+          <div class="status-pill"><span>Water</span><strong id="waterCount">0 / 8</strong></div>
+        </div>
+        <div class="water-counter">
+          <button id="waterRemove" class="secondary" type="button">-</button>
+          <button id="waterAdd" class="primary" type="button">+1 glass</button>
+          <button id="waterReset" class="danger" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Upcoming schedule</h2>
+        <ul id="scheduleList" class="task-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Active tasks</h2>
+        <div class="task-controls">
+          <input id="taskSearch" type="text" placeholder="Search active tasks..." />
+          <select id="filterPriority">
+            <option value="">All priorities</option>
+            <option value="High">High priority</option>
+            <option value="Medium">Medium priority</option>
+            <option value="Low">Low priority</option>
+          </select>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Focus timer</h2>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-controls">
+          <button id="timerStart" class="primary" type="button">Start</button>
+          <button id="timerPause" class="secondary" type="button">Pause</button>
+          <button id="timerReset" class="danger" type="button">Reset</button>
+        </div>
+        <div class="timer-extend">
+          <button id="timerAdd5" class="secondary" type="button">+5 min</button>
+          <button id="timerAdd10" class="secondary" type="button">+10 min</button>
+        </div>
+        <p class="timer-note">Use this timer to stay focused on one task at a time.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-heading-row">
+          <h2>Completed archive</h2>
+          <button id="clearCompleted" class="secondary" type="button">Clear completed</button>
+        </div>
+        <ul id="archiveList" class="task-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Quick notes</h2>
+        <ul id="noteList" class="note-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
